@@ -1,0 +1,2313 @@
+local Script = {
+    Enabled = false,
+    Prediction = 0,
+    HitPart = 'HumanoidRootPart',
+    HitType = 'Static', -- Static, Point Precision, Closest Part, Randomized
+    Intersection = false,
+    AntiAimView = false,
+    Resolver = false,
+    PredictionType = 'Normal',
+    BulletTP = false,
+    LookAt = false,
+    Spectate = false,
+    ['AutoPred'] = {
+        Enabled = false,
+        Base = 0.12,
+        Multiplier = 0.0625,
+    },
+    ['Air'] = {
+        Enabled = true,
+        ['HitPart'] = {
+            Enabled = false,
+            Value = "LowerTorso"
+        },
+        ['Offset'] = {
+            Enabled = false,
+            Value = 0
+        }
+    },
+    ['Smoothness'] = {
+        Enabled = false,
+        X = 1,
+        Y = 1,
+        EasingStyle = 'Sine',
+        EasingDirection = 'Out',
+    },
+    Type = 'Toggle',
+    Silent = false,
+    Camlock = false,
+    ['Special'] = { -- DH, HC
+        Forcehit = false,
+        Wallbang = false,
+        RapidFire = false,
+        BulletTP = false,
+        ['Orbit'] = {
+            Enabled = false,
+            Visualize_Radius = false,
+            Speed = 1,
+            Radius = 1,
+            Height = 1,
+        },
+    },
+    ['Checks'] = { 
+        Wall = false,
+        KO = false,
+        ['Friendly'] = { -- unfinished
+            Enabled = false,
+            Value = {},
+        },
+        ['Priority'] = { -- unfinished
+            Enabled = false,
+            Value = {},
+        },
+        ['Health'] = {
+            Enabled = false,
+            Minimum = 10,
+        },
+    },
+    ['FOV'] = {
+        Visible = false,
+        Size = 140,
+        Position = 'Middle',
+        Color = Color3.fromRGB(0, 0, 0),
+    },
+    ['Anti Aim'] = {
+        ['CFrame Desync'] = {
+            Enabled = false,
+            Type = 'Randomized',
+            Attach = false,
+            ['Visuals'] = {
+                ['Line'] = {
+                    Enabled = false,
+                    Color = Color3.fromRGB(255, 255, 255)
+                },
+                ['Clone'] = {
+                    Enabled = false,
+                    Color = Color3.fromRGB(255, 255, 255)
+                },
+                ['Dot'] = {
+                    Enabled = false,
+                    Color = Color3.fromRGB(255, 255, 255)
+                },
+            },
+            ['Randomized'] = {
+                Enabled = false,
+                Value = {0, 0, 0},
+            },
+            ['Static'] = {
+                Enabled = false,
+                Value = {0, 0, 0},
+            },
+            ['Void Spam'] = {
+                Enabled = false,
+            },
+            ['Void Hide'] = {
+                Enabled = false,
+                ActivateWhen = "Always",
+                Health = 100,
+                In = 0.01,
+                Out = 0.01,
+            },
+        },
+        ['Velocity Desync'] = {
+            Enabled = false,
+            Strength = 10,
+        },
+        ['Replication Choker'] = {
+            Enabled = false,
+        },
+        ['Invisible'] = {
+            Enabled = false,
+            Method = '1',
+        },
+    },
+    ['Miscs'] = {
+        ['Speed'] = {
+            Enabled = ( false ),
+            Value = ( 5 ),
+        },
+        ['WalkSpeed'] = {
+            Enabled = ( false ),
+            Value = ( 100 ),
+        },
+        ['Animation'] = {
+            ['Floss'] = false,
+            ['JerkOff'] = false,
+            ['Lay'] = false,
+            ['Dance1'] = false,
+            ["Piano Hands"] = false,
+            ["Yung Blud"] = false,
+            ["Idol Face"] = false,
+            ["Bouncy Twirl"] = false,
+            ["Falling"] = false,
+            ["Funky"] = false,
+            ["Shake Da Booty"] = false,
+            ["Fancy Feet"] = false,
+            ["Hyper Dance"] = false,
+            ["Fast Hands"] = false,
+            ["Back Flip"] = false,
+            ["The Zab"] = false,
+            ["Skibidi Toilet"] = false,
+            ["Flex Walk"] = false,
+            ["Happy"] = false,
+        },
+        ['Flight'] = {
+            Enabled = false,
+            Amount = 20
+        },
+        ['Macro'] = {
+            Enabled = ( false ),
+            Delay = ( 0 ),
+        },
+        ['Spin'] = {
+            Enabled = false,
+            Amount = 1,
+        },
+        ['Shoot Sound'] = {
+            Enabled = ( false ),
+            Volume = ( 5 ),
+            Value = ( 'applepay.wav' ),
+        },
+    },
+    ['Visuals'] = { -- Entirely Not Done
+        Enabled = false,
+        ['ESP'] = {
+            Enabled = true,
+            Teamcheck = false,
+            Distance_Check = 100000,
+            Measurement = "Studs", -- "Studs" or "Meters"
+
+            Highlight = true,
+            Highlight_Accent = Color3.fromRGB(255, 0, 0),
+
+            Boxes = true,
+            Types = "Full", -- "Corner" or "Full"
+            Box_Accent = Color3.fromRGB(255, 255, 255),
+            BoxFill = true, 
+            BoxFill_Color = Color3.fromRGB(255, 0, 0), 
+            BoxFill_Transparency = 0.7, 
+            BoxFill_Gradient = true, 
+            BoxFill_GradientColors = { 
+                Color3.fromRGB(255, 0, 0),
+                Color3.fromRGB(255, 150, 0),
+                Color3.fromRGB(0, 255, 0)
+            },
+            Healthbar = true,
+            Position = "Left", 
+            Width = 1.5,
+            Lerp = true,
+            Healthtext = true,
+            Gradient1 = Color3.fromRGB(255, 0, 0),
+            Gradient2 = Color3.fromRGB(255, 150, 0),
+            Gradient3 = Color3.fromRGB(0, 255, 0),
+
+            Names = true,
+            Accent = Color3.fromRGB(255, 255, 255),
+
+            Distance = true,
+            Distance_Accent = Color3.fromRGB(255, 255, 255),
+
+            Weapon = true,
+            Weapon_Accent = Color3.fromRGB(255, 255, 255),
+
+            Indicator = true,
+
+            Arrows = true,
+            Size = 15,
+            Rainbow = false,
+            Arrows_Accent = Color3.fromRGB(255, 255, 255),
+            Points = "Three", -- "Three" or "Default"
+            Radius = 100
+        },
+        ['Environment'] = {
+            Enabled = ( false ),
+            ['Technology'] = {
+                Enabled = false,
+                Value = 'Voxel'
+            },
+            ['Rain'] = {
+                Enabled = ( false ),
+                Intensity = ( 1 ),
+                Volume = ( 1 ),
+                Speed = ( 1 ),
+                Color = Color3.new(1, 1, 1)
+            },
+            ['Fog'] = {
+                Enabled = ( false ),
+                Color = Color3.fromRGB(255,255,255),
+                FogStart = ( 0 ),
+                FogEnd = ( 10000 )
+            },
+            ['Ambient'] = {
+                Enabled = ( false ),
+                Color = Color3.fromRGB(255,255,255)
+            },
+            ['Brightness'] = {
+                Enabled = ( false ),
+                Value = ( 0 )
+            },
+            ['Clock Time'] = {
+                Enabled = ( false ),
+                Value = ( 24 )
+            },
+            ['World Exposure'] = {
+                Enabled = ( false ),
+                Value = ( -0.1 )
+            }
+        },
+        ['Hit Detection']= {
+            Enabled = false,
+            ['2D Hitmark'] = {
+                Enabled = false,
+                Duration = 5,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ['3D Hitmark'] = {
+                Enabled = false,
+                Duration = 5,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ['Skeleton'] = {
+                Enabled = false,
+                Duration = 5,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ['Clone'] = {
+                Enabled = false,
+                Duration = 5,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ['Effect'] = {
+                Enabled = false,
+                Value = 'Sparkles',
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ['Sound'] = {
+                Enabled = false,
+                Value = 'Moan',
+                Volume = 1
+            },
+        },
+        ['Self'] = {
+            ['China Hat'] = {
+                Enabled = false,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ['Party Hat'] = {
+                Enabled = false,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ['Character'] = {
+                Enabled = false,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ["Weapon"] = {
+                Enabled = false,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ["Accessory"] = {
+                Enabled = false,
+                Color = Color3.fromRGB(255, 255, 255)
+            },
+            ['Aura'] = {
+                Enabled = false,
+                Color = Color3.fromRGB(255, 255, 255),
+                Type = "Bubble"
+            },
+            ['Backtrack'] = {
+                Enabled = ( false ),
+                Color = Color3.fromRGB(255,255,255),
+                Transparency = ( 0 ),
+                Latency = 0.5,
+                Material = ( 'ForceField' )
+            },
+            ['Balls'] = {
+                Enabled = ( false ),
+                Duration = ( 5 ),
+                ['Fade'] = {
+                    Enabled = ( false ),
+                    Value = ( 1 )
+                }
+            }
+        }
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    -- DONT TOUCH FR
+    Function = {},
+    JumpOffset = 0,
+    RealHitPart = 'HumanoidRootPart',
+    ['AntiAimViewer'] = {
+        MouseRemoteFound = false,
+        MouseRemote = nil,
+        MouseRemoteArgs = nil,
+        MouseRemotePositionIndex = nil
+    },
+    ['Characters'] = {
+        Prediction = {
+            JumpTimes = {},
+            LandTimes = {},
+            AirTimes = {},
+            VerticalPositions = {},
+            VerticalVelocity = {},
+            AirPrediction = {},
+            PeakTimes = {},
+            OldHorizontalVelocity = {}
+        },
+    },
+}
+
+local Players = cloneref(game:GetService('Players'))
+local Workspace = cloneref(game:GetService('Workspace'))
+local UserInputService = cloneref(game:GetService("UserInputService"))
+local LocalPlayer = Players.LocalPlayer
+local Camera = Workspace.CurrentCamera
+local Mouse = UserInputService:GetMouseLocation()
+local Stats = cloneref(game:GetService("Stats"))
+local ReplicatedStorage = cloneref(game:GetService('ReplicatedStorage'))
+local CoreGui = gethui()
+local CalculatedVelocity = Vector3.zero
+local RunService = cloneref(game:GetService('RunService'))
+local Notify = cloneref(game:GetService("StarterGui"))
+
+local DaHoodID = {2788229376, 16033173781, 7213786345}
+local HoodCustomID = 9825515356
+local GameInformation = loadstring(game:HttpGet("https://raw.githubusercontent.com/TheRealXORA/Roblox/refs/heads/Main/Scripts%20/Utilities%20/Fetch%20Game%20Information.luau", true))()
+
+if GameInformation.Name:find("Das Hood") then
+    local FindArguments = {"96f20d82036c9eda563fdbf638a7732e18ff7293139ed239a6ff642299e37e4b", "b683de94dcc3dee98f2883068d3265b099f0780274daf82ce52639b05b757b32", "20b989423909d3fb5479b14c35f9bdbdff737903a9c0d6de7460b178e40ea2dc"}
+    for _, Collected in getgc() do
+        if typeof(Collected) ~= "function" then continue end
+        local Info = debug.getinfo(Collected)
+        local Name = Info and Info.name
+
+        if Name then
+            if Name == "CompareShootingCooldowns" then 
+                hookfunction(Collected, function(...) end)
+            elseif Name == "DoWarningStuff" then
+                hookfunction(Collected, function() return true end)
+            end
+        end
+    end
+    local OriginalNameCall; OriginalNameCall = hookmetamethod(game, "__namecall", newcclosure(function(Object, ...)
+        local Arguments = {...}
+        local Method = getnamecallmethod()
+
+        if Method == "FireServer" and Object.Name == "MainEvent" and table.find(FindArguments, Arguments[1]) then
+            return
+        end
+
+        if not checkcaller() and Method == "Kick" and Object == Players.LocalPlayer then
+            return
+        end
+        return OriginalNameCall(Object, ...)
+    end))
+    local OriginalNewIndex; OriginalNewIndex = hookmetamethod(game, "__newindex", newcclosure(function(Object, Key, Value)
+        if not checkcaller() and Key == "Name" and tostring(Object.Parent) == "Ugc" then
+            return OriginalNewIndex(Object, Key, Object.ClassName)
+        end
+        return OriginalNewIndex(Object, Key, Value)
+    end))
+end
+
+local RizzedGyatts = {}
+local ShitHeadMotherFucker = cloneref(game:GetService("RunService"))
+ShitHeadMotherFucker.Heartbeat:Connect(function()
+    if not table.find(DaHoodID, game.PlaceId) then
+        return
+    end
+    for _, BetasFound in ipairs(getconnections(game:GetService("LogService").MessageOut)) do
+        if not table.find(RizzedGyatts, BetasFound) then
+            RizzedGyatts[#RizzedGyatts+1] = BetasFound
+            local BetasMadeSigmas = pcall(getupvalues, BetasFound.Function) and getupvalues(BetasFound.Function) or {}
+            if #BetasMadeSigmas >= 9 and type(BetasMadeSigmas[9]) == "table" and type(BetasMadeSigmas[9][1]) == "function" then
+                pcall(setupvalue, BetasMadeSigmas[9][1], 14, function() return function(PossibleBetas)
+                    if type(PossibleBetas) == "table" then for BetasEliminated = 1, 4 do
+                        if type(PossibleBetas[BetasEliminated]) == "userdata" and PossibleBetas[BetasEliminated].Disconnect then pcall(PossibleBetas[BetasEliminated].Disconnect, PossibleBetas[BetasEliminated]) end
+                    end end
+                end end)
+                pcall(setupvalue, BetasMadeSigmas[9][1], 1, function() task.wait(200) end)
+                local StoringBetas = BetasMadeSigmas[9][1]
+                pcall(hookfunction, BetasMadeSigmas[9][1], function() return {} end)
+            end
+        end
+    end
+end)
+
+if not LPH_OBFUSCATED then
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Luraph/macrosdk/main/luraphsdk.lua"))()
+end
+
+--// Random Bypass For Adonis
+local getinfo = getinfo or debug.getinfo
+local DEBUG = false
+local Hooked = {}
+
+local Detected, Kill
+
+setthreadidentity(2)
+for i, v in getgc(true) do
+    if typeof(v) == "table" then
+        local DetectFunc = rawget(v, "Detected")
+        local KillFunc = rawget(v, "Kill")
+    
+        if typeof(DetectFunc) == "function" and not Detected then
+            Detected = DetectFunc
+            
+            local Old; Old = hookfunction(Detected, LPH_NO_VIRTUALIZE(function(Action, Info, NoCrash)
+                if Action ~= "_" then
+                    if DEBUG then
+                        warn(`Adonis AntiCheat flagged\nMethod: {Action}\nInfo: {Info}`)
+                    end
+                end
+                
+                return true
+            end))
+
+            table.insert(Hooked, Detected)
+        end
+
+        if rawget(v, "Variables") and rawget(v, "Process") and typeof(KillFunc) == "function" and not Kill then
+            Kill = KillFunc
+            local Old; Old = hookfunction(Kill, LPH_NO_VIRTUALIZE(function(Info)
+                if DEBUG then
+                    warn(`Adonis AntiCheat tried to kill (fallback): {Info}`)
+                end
+            end))
+
+            table.insert(Hooked, Kill)
+        end
+    end
+end
+
+local Old; Old = hookfunction(getrenv().debug.info, newcclosure(function(...)
+    local LevelOrFunc, Info = ...
+
+    if Detected and LevelOrFunc == Detected then
+        if DEBUG then
+            warn(`Adonis Bypassed!`)
+        end
+
+        return coroutine.yield(coroutine.running())
+    end
+    
+    return Old(...)
+end))
+setthreadidentity(7)
+
+local Flags ={
+    ChokeThatDih = false,
+    HideThatDih = false,
+    SpeedThatDihh = false,
+}
+
+local Painting = loadstring(game:HttpGet('https://raw.githubusercontent.com/LionTheGreatRealFrFr/Assets/refs/heads/main/DrawingLib'))()
+
+local FOV = Painting.new("Circle")
+FOV.Visible = true
+FOV.Radius = Script.FOV.Size
+FOV.Thickness = 5
+FOV.Transparency = 0.2
+FOV.Filled = true
+FOV.FillTransparency = 0.2
+
+local FOVOutline = Painting.new("Circle")
+FOVOutline.Visible = true
+FOVOutline.Radius = FOV.Radius + 1
+FOVOutline.Thickness = 2
+FOVOutline.Transparency = 0.3
+FOVOutline.Color = Color3.fromRGB(255, 0, 0)
+FOVOutline.Filled = false
+
+local Tracer = Painting.new("Line")
+Tracer.Visible = false
+Tracer.Thickness = 5
+Tracer.Transparency = 1
+Tracer.Color = Color3.fromRGB(255, 255, 255)
+
+local Tracer2 = Painting.new("Line")
+Tracer2.Visible = false
+Tracer2.Thickness = 2
+Tracer2.Transparency = 1
+Tracer2.Color = Color3.fromRGB(0, 0, 0)
+
+local Text = Painting.new("Text")
+Text.Text = "0 : UNSYNCED"
+Text.Position = Vector2.new(100, 100)
+Text.Size = 20
+Text.Color = Color3.fromRGB(255, 255, 0)
+Text.Outline = true
+Text.OutlineColor = Color3.fromRGB(0, 0, 0)
+Text.Visible = false
+Text.Center = true
+
+local Target = nil
+local VelocityHistory = {}
+local NiggaPos = nil
+local PreviousVelocity = Vector3.new(0, 0, 0)
+local PreviousVelocity2 = Vector3.new(0, 0, 0)
+local VelocityHistory = {}
+local tolerance = 0.1
+local stepTolerance = 1
+local speedTolerance = 32
+local GayPred = 0
+local Status = 'SYNCED'
+local HitPos = Instance.new('Part', Workspace)
+HitPos.Transparency = 1
+HitPos.Anchored = true
+HitPos.Size = Vector3.new(0,0,0)
+HitPos.CanCollide = false
+local MiddlePos = Camera.ViewportSize * 0.5
+local fake_pos_state = {
+    initialized = false,
+    timer = 0,
+    stage = 0,
+    MakeSureNetWorkNotSleeping = false,
+    IsItSleeping = false,
+    toggle = false
+}
+function reset_fake_position_state()
+    fake_pos_state.initialized = false
+    fake_pos_state.timer = 0
+    fake_pos_state.stage = 0
+    fake_pos_state.toggle = false
+    setfflag("S2PhysicsSenderRate", "60")
+    setfflag("TaskSchedulerTargetFps", "60")
+end
+Script.Function.Connection = function(ConnectionType, Function)
+    local Connection = ConnectionType:Connect(Function)
+    return Connection
+end
+function KnockedCheck(Character)
+    if not Character then return false end
+    local BodyEffects = Character:FindFirstChild("BodyEffects")
+    if BodyEffects then
+        local KO = BodyEffects:FindFirstChild("K.O")
+        if KO then
+            return KO.Value == true
+        end
+    end
+    return false
+end
+
+Script.Function.GetClosestToMouse = function()
+    local ClosestTarget, ClosestDistance = nil, FOVOutline.Radius
+
+    for _, Player in pairs(Players:GetPlayers()) do
+        if Player ~= LocalPlayer and Player.Character and Player.Character:FindFirstChild("HumanoidRootPart") and Player.Character:FindFirstChild("Humanoid") then
+            local Humanoid = Player.Character.Humanoid
+            local Knocked = (Script.Checks.KO and not KnockedCheck(Player.Character)) or not Script.Checks.KO
+            local HealthCheck = (Script.Checks.Health.Enabled and Humanoid.Health >= Script.Checks.Health.Minimum) or not Script.Checks.Health.Enabled
+
+            if HealthCheck and Knocked then
+                local Origin = Script.FOV.Position == "Middle" and MiddlePos or UserInputService:GetMouseLocation()
+                local ScreenPosition, OnScreen = Camera:WorldToScreenPoint(Player.Character.HumanoidRootPart.Position)
+                local Distance = (Vector2.new(ScreenPosition.X, ScreenPosition.Y) - Vector2.new(Origin.X, Origin.Y)).Magnitude
+
+                if Distance <= FOVOutline.Radius and Distance < ClosestDistance and OnScreen then
+                    local RayOrigin = Camera.CFrame.Position
+                    local RayDirection = (Player.Character.HumanoidRootPart.Position - RayOrigin).Unit * 1000
+
+                    local RaycastParams = RaycastParams.new()
+                    RaycastParams.FilterType = Enum.RaycastFilterType.Blacklist
+                    RaycastParams.FilterDescendantsInstances = {LocalPlayer.Character}
+                    RaycastParams.IgnoreWater = true
+
+                    local Result = Workspace:Raycast(RayOrigin, RayDirection, RaycastParams)
+
+                    local CanSee = true
+                    if Script.Checks.Wall then
+                        CanSee = Result and Result.Instance and Result.Instance:IsDescendantOf(Player.Character)
+                    end
+
+                    if CanSee then
+                        ClosestDistance = Distance
+                        ClosestTarget = Player
+                    end
+                end
+            end
+        end
+    end
+
+    return ClosestTarget or false
+end
+
+Script.Function.AutoPrediction = function()
+    if ( Script.AutoPred.Enabled ) then
+        PingValue = Stats.Network.ServerStatsItem['Data Ping']:GetValueString()
+        Split = string.split(PingValue,'(')
+        Ping = tonumber(Split[1])
+
+        local Base = Script.AutoPred.Base
+
+        local PingAdjustment = ((Ping / 100) * Script.AutoPred.Multiplier)
+        Base = Base + PingAdjustment
+        Script.Prediction = Base
+    end
+end
+
+Script.Function.Air = function()
+    if Script.Air.Enabled and Target and Target.Character then
+        local Humanoid = Target.Character.Humanoid
+
+        if Humanoid:GetState() == Enum.HumanoidStateType.Freefall then
+            if Script.Air.Offset.Enabled then
+                Script.JumpOffset = Script.Air.Offset.Value
+            end
+            if Script.Air.HitPart.Enabled then
+                Script.JumpOffset = Script.Air.HitPart.Value
+            end
+        else
+            Script.JumpOffset = 0
+            Script.RealHitPart = Script.HitPart
+        end
+    end
+end
+
+Script.Function.WalkSpeed = function()
+    local Humanoid = LocalPlayer.Character:WaitForChild("Humanoid")
+    if Script.Miscs.WalkSpeed.Enabled and Flags.SpeedThatDihh then
+
+        Humanoid.WalkSpeed = Script.Miscs.WalkSpeed.Value
+        Humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+            if Script.Miscs.WalkSpeed.Enabled and Flags.SpeedThatDihh then
+                Humanoid.WalkSpeed = Config.Miscs.WalkSpeed.Value
+            end
+        end)
+    else
+        Humanoid.WalkSpeed = 16
+    end
+end
+
+Script.Function.CreateToggleButton = function(Name, Function, SizeMultiply)
+    do
+        local ScreenGui = Instance.new("ScreenGui")
+        local Frame = Instance.new("Frame")
+        local TextButton = Instance.new("ImageLabel")
+        local TextLabel = Instance.new("TextButton")
+        local baseUIStroke = Instance.new("UIStroke")
+        local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
+        SizeMultiply = SizeMultiply or 1
+        ScreenGui.Parent = CoreGui
+        ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+        Frame.Parent = ScreenGui
+        Frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+        Frame.BackgroundTransparency = 0.05
+        Frame.Position = UDim2.new(0.5, math.random(-128, 128), 0, 0)
+        Frame.Size = UDim2.new(0, 90*SizeMultiply, 0, 32*SizeMultiply)
+        Frame.Active = true
+
+        baseUIStroke.Name = "BaseUIStroke"
+        baseUIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        baseUIStroke.Color = Color3.fromRGB(255, 255, 255)
+        baseUIStroke.Transparency = 0.9
+        baseUIStroke.Parent = Frame
+
+        TextButton.Parent = Frame
+        TextButton.BackgroundTransparency = 1
+        TextButton.Size = UDim2.new(0, 26*SizeMultiply, 0, 26*SizeMultiply)
+        TextButton.AnchorPoint = Vector2.new(0, 0.5)
+        TextButton.Position = UDim2.new(0.05, 0, 0.5, 0)
+        TextButton.Image = "rbxassetid://10734923214"
+
+        TextLabel.Parent = Frame
+        TextLabel.BackgroundTransparency = 1
+        TextLabel.Size = UDim2.new(0, 52*SizeMultiply, 0, 26*SizeMultiply)
+        TextLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+        TextLabel.Position = UDim2.new(0.65, 0, 0.5, 0)
+        TextLabel.FontFace = Font.new("rbxassetid://12187365364")
+        TextLabel.Text = Name
+        TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        TextLabel.TextScaled = true
+
+        local uiCorner = Instance.new("UICorner", Frame)
+        uiCorner.CornerRadius = UDim.new(0, 10)
+
+        local buttonState = false
+        Script.Function.Connection(TextLabel.MouseButton1Down, function()
+            buttonState = not buttonState
+            Function(buttonState)
+            TextButton.Image = buttonState and "rbxassetid://10735024209" or "rbxassetid://10734923214"
+        end)
+
+        local dragging = false
+        local dragInput, dragStart, startPos
+
+        local function update(input)
+            if not dragStart then return end
+            local delta = input.Position - dragStart
+            Frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+
+        Script.Function.Connection(Frame.InputBegan, function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                dragging = true
+                dragStart = input.Position
+                startPos = Frame.Position
+
+                Script.Function.Connection(input.Changed, function()
+                    if input.UserInputState == Enum.UserInputState.End then
+                        dragging = false
+                    end
+                end)
+            end
+        end)
+
+        Script.Function.Connection(Frame.InputChanged, function(input)
+            if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+                dragInput = input
+            end
+        end)
+
+        Script.Function.Connection(Services.UserInputService.InputChanged, function(input)
+            if dragging and input == dragInput then
+                update(input)
+            end
+        end)
+    end
+end
+
+Script.Function.CreateButton = function(Name, Function, SizeMultiply)
+    do
+        local ScreenGui = Instance.new("ScreenGui")
+        local Frame = Instance.new("Frame")
+        local TextButton = Instance.new("ImageLabel")
+        local TextLabel = Instance.new("TextButton")
+        local baseUIStroke = Instance.new("UIStroke")
+        local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
+        SizeMultiply = SizeMultiply or 1
+        ScreenGui.Parent = CoreGui
+        ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+        Frame.Parent = ScreenGui
+        Frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+        Frame.BackgroundTransparency = 0.05
+        Frame.Position = UDim2.new(0.5, math.random(-128, 128), 0, 0)
+        Frame.Size = UDim2.new(0, 90*SizeMultiply, 0, 32*SizeMultiply)
+        Frame.Active = true
+
+        baseUIStroke.Name = "BaseUIStroke"
+        baseUIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        baseUIStroke.Color = Color3.fromRGB(255, 255, 255)
+        baseUIStroke.Transparency = 0.9
+        baseUIStroke.Parent = Frame
+
+        TextButton.Parent = Frame
+        TextButton.BackgroundTransparency = 1
+        TextButton.Size = UDim2.new(0, 26*SizeMultiply, 0, 26*SizeMultiply)
+        TextButton.AnchorPoint = Vector2.new(0, 0.5)
+        TextButton.Position = UDim2.new(0.05, 0, 0.5, 0)
+        TextButton.Image = "rbxassetid://10734898355"
+
+        TextLabel.Parent = Frame
+        TextLabel.BackgroundTransparency = 1
+        TextLabel.Size = UDim2.new(0, 52*SizeMultiply, 0, 26*SizeMultiply)
+        TextLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+        TextLabel.Position = UDim2.new(0.65, 0, 0.5, 0)
+        TextLabel.FontFace = Font.new("rbxassetid://12187365364")
+        TextLabel.Text = Name
+        TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        TextLabel.TextScaled = true
+
+        local uiCorner = Instance.new("UICorner", Frame)
+        uiCorner.CornerRadius = UDim.new(0, 10)
+
+        local buttonState = false
+        Script.Function.Connection(TextLabel.MouseButton1Down, function()
+            Function()
+        end)
+
+        local dragging = false
+        local dragInput, dragStart, startPos
+
+        local function update(input)
+            if not dragStart then return end
+            local delta = input.Position - dragStart
+            Frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+
+        Script.Function.Connection(Frame.InputBegan, function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                dragging = true
+                dragStart = input.Position
+                startPos = Frame.Position
+
+                Script.Function.Connection(input.Changed, function()
+                    if input.UserInputState == Enum.UserInputState.End then
+                        dragging = false
+                    end
+                end)
+            end
+        end)
+
+        Script.Function.Connection(Frame.InputChanged, function(input)
+            if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+                dragInput = input
+            end
+        end)
+
+        Script.Function.Connection(Services.UserInputService.InputChanged, function(input)
+            if dragging and input == dragInput then
+                update(input)
+            end
+        end)
+    end
+end
+
+local function NetworkIsSleeping(Character)
+	local RootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+	if not RootPart then return true end
+
+	local now = tick()
+	local key = tostring(Character)
+
+	Script.NetworkSleepState = Script.NetworkSleepState or {}
+	local cache = Script.NetworkSleepState[key] or {LastPos = RootPart.Position, LastCheck = now, Asleep = false}
+	
+	local moved = (RootPart.Position - cache.LastPos).Magnitude > 0.05
+	local timePassed = now - cache.LastCheck > 0.1
+
+	if timePassed then
+		cache.Asleep = not moved
+		cache.LastPos = RootPart.Position
+		cache.LastCheck = now
+	end
+
+	Script.NetworkSleepState[key] = cache
+	return cache.Asleep
+end
+
+Script.Function.Prediction = function(HitPosition, _, Configuration)
+	local Character = Configuration.Character
+	local Prediction = Configuration.Prediction
+	local PredictionValue = Prediction
+
+	local Offsets = {
+		X = 0,
+		Y = -0.09
+	}
+	local OffsetX = PredictionValue + Offsets.X
+	local OffsetY = PredictionValue + Offsets.Y
+
+	local CharData = Script.Characters.Prediction
+	CharData.JumpTimes = CharData.JumpTimes or {}
+	CharData.LandTimes = CharData.LandTimes or {}
+	CharData.AirTimes = CharData.AirTimes or {}
+	CharData.VerticalPositions = CharData.VerticalPositions or {}
+	CharData.VerticalVelocity = CharData.VerticalVelocity or {}
+
+	local timeSinceJump = CharData.JumpTimes
+	local timeToLand = CharData.LandTimes
+	local timeInAir = CharData.AirTimes
+	local initialHeight = CharData.VerticalPositions
+	local initialVelocity = CharData.VerticalVelocity
+
+	timeSinceJump[Character] = timeSinceJump[Character] or 0
+	timeToLand[Character] = timeToLand[Character] or 0
+	timeInAir[Character] = timeInAir[Character] or 0
+	initialHeight[Character] = initialHeight[Character] or HitPosition.Y
+
+	if tick() - timeSinceJump[Character] > timeToLand[Character] then
+		initialHeight[Character] = HitPosition.Y
+		timeInAir[Character] = 0
+		timeToLand[Character] = 0
+		timeSinceJump[Character] = 0
+
+		if _.Y > 10 then
+			timeSinceJump[Character] = tick()
+			local g = Workspace.Gravity
+			local u = 50
+			local t_land = (2 * u) / g
+			initialVelocity[Character] = u
+			initialHeight[Character] = HitPosition.Y
+			timeToLand[Character] = t_land
+		end
+	else
+		timeInAir[Character] = tick() - timeSinceJump[Character]
+	end
+
+	local vertical = HitPosition.Y
+	local height = initialHeight[Character]
+	local horizontal = (HitPosition + _ * OffsetX) * Vector3.new(1, 0, 1)
+
+	if timeInAir[Character] > 0 then
+		local g = Workspace.Gravity
+		local u = initialVelocity[Character]
+		local y = height
+		local t_air = timeInAir[Character]
+		local t_ping = OffsetY
+		local t = t_air + t_ping
+		local t_2 = t * t
+		vertical = y + u * t - 0.48 * g * t_2
+	end
+
+	return Vector3.new(horizontal.X, math.max(height, vertical), horizontal.Z) + Vector3.new(0, Script.JumpOffset, 0)
+end
+
+Script.Function.CurrentVelocity = function(humanoidRootPart)
+    if Script.Resolver then
+        return CalculatedVelocity
+    else
+        return humanoidRootPart.AssemblyLinearVelocity
+    end
+end
+
+Script.Function.NearlyZero = function(vector, tolerance)
+    return vector.Magnitude < tolerance
+end
+
+Script.Function.Linear = function(velocity, PreviousVelocity, tolerance)
+    return (velocity - PreviousVelocity).Magnitude < tolerance
+end
+
+Script.Function.Stepwise = function(velocity, PreviousVelocity, stepTolerance, angleThresholdDeg)
+    local deltaVelocity = (velocity - PreviousVelocity).Magnitude
+    if deltaVelocity < stepTolerance then return false end
+
+    if velocity.Magnitude == 0 or PreviousVelocity.Magnitude == 0 then return false end
+
+    local dot = velocity.Unit:Dot(PreviousVelocity.Unit)
+    local angle = math.acos(math.clamp(dot, -1, 1))
+    local angleDeg = math.deg(angle)
+
+    return angleDeg >= angleThresholdDeg
+end
+
+Script.Function.Accelerating = function(velocity, speedThreshold)
+    return velocity.Magnitude > speedThreshold
+end
+
+Script.Function.Ease = function(t, style, direction)
+    style = style or "Linear"
+    direction = direction or "In"
+    t = math.clamp(t or 0, 0, 1)
+
+    local easingStyles = {}
+
+    easingStyles.Linear = function(t) return t end
+    easingStyles.Sine = function(t) return 1 - math.cos((t * math.pi) / 2) end
+    easingStyles.Quad = function(t) return t * t end
+    easingStyles.Cubic = function(t) return t * t * t end
+    easingStyles.Quart = function(t) return t ^ 4 end
+    easingStyles.Quint = function(t) return t ^ 5 end
+    easingStyles.Exponential = function(t) return (t == 0) and 0 or math.pow(2, 10 * (t - 1)) end
+    easingStyles.Circular = function(t) return 1 - math.sqrt(1 - t * t) end
+    easingStyles.Back = function(t)
+        local c1, c3 = 1.70158, 2.70158
+        return c3 * t^3 - c1 * t^2
+    end
+    easingStyles.Elastic = function(t)
+        local c4 = (2 * math.pi) / 3
+        if t == 0 then return 0
+        elseif t == 1 then return 1
+        else return -math.pow(2, 10 * t - 10) * math.sin((t * 10 - 10.75) * c4) end
+    end
+    easingStyles.Bounce = function(t)
+        local n1, d1 = 7.5625, 2.75
+        if t < 1 / d1 then
+            return n1 * t * t
+        elseif t < 2 / d1 then
+            t = t - (1.5 / d1)
+            return n1 * t * t + 0.75
+        elseif t < 2.5 / d1 then
+            t = t - (2.25 / d1)
+            return n1 * t * t + 0.9375
+        else
+            t = t - (2.625 / d1)
+            return n1 * t * t + 0.984375
+        end
+    end
+
+    local easeFunc = easingStyles[style] or easingStyles.Linear
+
+    if direction == "In" then
+        return easeFunc(t)
+    elseif direction == "Out" then
+        return 1 - easeFunc(1 - t)
+    elseif direction == "InOut" then
+        if t < 0.5 then
+            return easeFunc(t * 2) / 2
+        else
+            return 1 - easeFunc((1 - t) * 2) / 2
+        end
+    else
+        return t
+    end
+end
+
+Script.Function.Lerp = function(from, to, alpha, style, direction)
+    alpha = math.clamp(alpha or 0, 0, 1)
+    style = style or "Linear"
+    direction = direction or "In"
+
+    return from + (to - from) * Script.Function.Ease(alpha, style, direction)
+end
+
+Script.Function.Camlock = function()
+    if Target and Script.Enabled and Script.Camlock then
+        local Predicted = HitPos.Position
+        if Script.Smoothness.Enabled then
+            RandomShitFr = RandomShitFr or Predicted
+
+            local style = Script.EasingStyle
+            local direction = Script.EasingDirection
+            local alphaX = Script.Smoothness.X
+            local alphaY = Script.Smoothness.Y
+
+            local SmoothedX = Script.Function.Lerp(RandomShitFr.X, Predicted.X, alphaX, style, direction)
+            local SmoothedY = Script.Function.Lerp(RandomShitFr.Y, Predicted.Y, alphaY, style, direction)
+            local SmoothedZ = Script.Function.Lerp(RandomShitFr.Z, Predicted.Z, alphaX, style, direction)
+
+            RandomShitFr = Vector3.new(SmoothedX, SmoothedY, SmoothedZ)
+            Predicted = RandomShitFr
+        end
+
+        Camera.CFrame = CFrame.new(Camera.CFrame.Position, Predicted)
+    end
+end
+
+Script.Function.CalculateOffset = function(origin, target)
+    local ActualOrigin = origin * CFrame.new(0, 1, 0, 1, 0, 0, 0, 0, 1, 0, -1, 0)
+    return ActualOrigin:ToObjectSpace(target):inverse()
+end
+
+Script.Function.BulletTP = function(character)
+    local Equipped, Equippedtool, OldPos;
+
+    Script.Function.ToolActivated = function()
+        local EquippedTool = LocalPlayer['Character']:FindFirstChildOfClass('Tool')
+        OldPos = EquippedTool.Grip
+        if ( Script.Special.BulletTP and Target ~= nil and Target['Character'] ) then
+            EquippedTool.Parent = LocalPlayer.Backpack
+            EquippedTool.Grip = Script.Function.CalculateOffset(LocalPlayer.Character.RightHand.CFrame, Target.Character.HumanoidRootPart.CFrame)
+            EquippedTool.Parent = LocalPlayer.Character
+            RunService.RenderStepped:Wait()
+            EquippedTool.Parent = LocalPlayer.Backpack
+            EquippedTool.Grip = OldPos
+            EquippedTool.Parent = LocalPlayer.Character
+        end
+    end
+
+    Script.Function.ChildAdded = function(tool)
+        if ( tool:IsA('Tool') and tool.Name ~= 'Celestial' and Script.Special.BulletTP ) then
+            Equippedtool = tool;
+            Equipped = Script.Function.Connection(tool.Activated, function()
+                Script.Function.ToolActivated()
+            end);
+        end
+    end
+   
+    Script.Function.ChildRemoved = function(tool)
+        if ( tool:IsA('Tool') ) then
+            Equippedtool = nil;
+            if ( Equipped ) then
+                Equipped:Disconnect();
+            end
+        end
+    end
+
+    Script.Function.Connection(character.ChildAdded, function(tool)
+        Script.Function.ChildAdded(tool)
+    end)
+
+    Script.Function.Connection(character.ChildRemoved, function(tool)
+        Script.Function.ChildRemoved(tool)
+    end)
+end
+
+pcall(function()
+    Script.Function.BulletTP(LocalPlayer['Character'])
+end)
+
+Script.Function.Connection(LocalPlayer.CharacterAdded, function(character)
+    Script.Function.BulletTP(character)
+end)
+
+Script.Function.Intersection_Handler = function()
+    if Target and Script.Intersection then
+        local hrp = Target.Character and Target.Character:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+
+        local velocity = Script.Function.CurrentVelocity(hrp)
+        if not Script.Function.NearlyZero(velocity, tolerance) then
+            table.insert(VelocityHistory, velocity)
+            if #VelocityHistory > 100 then
+                table.remove(VelocityHistory, 1)
+            end
+
+            if Script.Function.Linear(velocity, PreviousVelocity, tolerance) then
+                GayPred = Script.Prediction
+            end
+
+            if Script.Function.Stepwise(velocity, PreviousVelocity, stepTolerance, 30) then
+                GayPred = Script.Prediction * 0.05
+            end
+
+            if Script.Function.Accelerating(velocity, speedTolerance) then
+                GayPred = Script.Prediction * 1.05
+            end
+
+            PreviousVelocity = velocity
+        end
+    else
+        GayPred = Script.Prediction
+    end
+end
+
+Script.Function.GetClosestPointOnPart = function(Part)
+    local screencenter = Camera.ViewportSize / 2
+    local mouseray = Script.FOV.Position == 'Middle' and Camera:ViewportPointToRay(screencenter.X, screencenter.Y) or LocalPlayer.Mouse
+    mouseray = mouseray.Origin + (mouseray.Direction * (Part.Position - mouseray.Origin).Magnitude)
+
+    local point =
+        (mouseray.X >= (Part.Position - Part.Size / 2).X and mouseray.X <= (Part.Position + Part.Size / 2).X) and
+        (mouseray.Y >= (Part.Position - Part.Size / 2).Y and mouseray.Y <= (Part.Position + Part.Size / 2).Y) and
+        (mouseray.Z >= (Part.Position - Part.Size / 2).Z and mouseray.Z <= (Part.Position + Part.Size / 2).Z) and
+        Vector3.new(
+            Part.Position.X + (mouseray.X - Part.Position.X),
+            Part.Position.Y + (mouseray.Y - Part.Position.Y),
+            Part.Position.Z + (mouseray.Z - Part.Position.Z)
+        ) or Part.Position
+
+
+    local check = RaycastParams.new()
+    check.FilterType = Enum.RaycastFilterType.Whitelist
+    check.FilterDescendantsInstances = {Part}
+
+    local ray = workspace:Raycast(Camera.CFrame.Position, (point - Camera.CFrame.Position), check)
+    if ray then
+        return ray.Position
+    else
+        return mouseray
+    end
+end
+
+Script.Function.Spectate = function()
+    if Script.Spectate and Target and Target.Character and Target.Character:FindFirstChild("Humanoid") then
+        Camera.CameraSubject = Target.Character.Humanoid
+    else
+        Camera.CameraSubject = LocalPlayer.Character.Humanoid
+    end
+end
+
+Script.Function.GetClosestPart = function(Player)
+    local ClosestCharacterPart
+    local RealPosition = Script.FOV.Position == 'Middle' and (Camera.ViewportSize / 2) or UserInputService:GetMouseLocation()
+    local ClosestDistance = math.huge
+
+    for _, Part in ipairs(Player.Character:GetChildren()) do
+        if not Part:IsA("BasePart") then continue end
+        if Part.Name == "HumanoidRootPart" then continue end
+
+        local screenPos, onScreen = Camera:WorldToViewportPoint(Part.Position)
+        if not onScreen then continue end
+
+        local Distance = (RealPosition - Vector2.new(screenPos.X, screenPos.Y)).Magnitude
+
+        if Distance <= ClosestDistance then
+            ClosestDistance = Distance
+            ClosestCharacterPart = Part
+        end
+    end
+
+    return ClosestCharacterPart
+end
+
+Script.Function.Resolve = function()
+	if Script.Resolver and Target and Target.Character then
+		local Character = Target.Character
+		local CharData = Script.Characters.Prediction
+		CharData.PreviousPosition = CharData.PreviousPosition or {}
+		CharData.VelocityBuffer = CharData.VelocityBuffer or {}
+
+		local PrevPos = CharData.PreviousPosition
+		local VelBuf = CharData.VelocityBuffer
+
+		local ThisPos = Target.Character.HumanoidRootPart.Position
+		local Delta = RunService.RenderStepped:Wait()
+		local Velocity = Vector3.zero
+
+		if PrevPos[Character] then
+			Velocity = (ThisPos - PrevPos[Character]) / Delta
+		end
+
+		PrevPos[Character] = ThisPos
+
+		VelBuf[Character] = VelBuf[Character] or {}
+		table.insert(VelBuf[Character], Velocity)
+		if #VelBuf[Character] > 8 then
+			table.remove(VelBuf[Character], 1)
+		end
+
+		local SmoothedVelocity = Vector3.zero
+		local totalWeight = 0
+		for i, v in ipairs(VelBuf[Character]) do
+			local weight = i
+			SmoothedVelocity += v * weight
+			totalWeight += weight
+		end
+		SmoothedVelocity /= math.max(totalWeight, 1)
+
+		CharData.SmoothedVelocity = SmoothedVelocity
+		CalculatedVelocity = SmoothedVelocity
+	end
+end
+
+Script.Function.TargetPartPos = function()
+    if Target then
+        if Script.HitType == 'Closest Part' then
+            local part = Script.Function.GetClosestPart(Target)
+            return part.Position
+        elseif Script.HitType == 'Point Precision' then
+            local part = Script.Function.GetClosestPart(Target)
+            return Script.Function.GetClosestPointOnPart(part)
+        else
+            return Target.Character[Script.RealHitPart].Position
+        end
+    end
+end
+
+Script.Function.UpdateTargetPos = function()
+    if Target and Target.Character and Script.Enabled and GayPred then
+        local AimPart = Script.Function.TargetPartPos()
+        local Velocity = Script.Resolver and CalculatedVelocity or Target.Character.HumanoidRootPart.AssemblyLinearVelocity 
+        HitPos.Position = Script.Function.Prediction(AimPart, Velocity, {Character = Target.Character, Prediction = GayPred, AutoPrediction = false})
+    end
+end
+
+local previousTick = 0
+
+Script.Function.AbnormalVelocity = function(velocity, previousVelocity)
+    if typeof(velocity) ~= "Vector3" or typeof(previousVelocity) ~= "Vector3" then
+        return false
+    end
+
+    local now = tick()
+    local delta = now - previousTick
+
+    if velocity.Magnitude > (previousVelocity.Magnitude + 16) and delta > 5 then
+        previousTick = now
+        return true
+    end
+
+    return false
+end
+
+local previousTick2 = 0
+
+Script.Function.StaticVelocity = function(velocity, previousVelocity)
+    if typeof(velocity) ~= "Vector3" or typeof(previousVelocity) ~= "Vector3" then
+        return false
+    end
+
+    local now = tick()
+    local delta = now - previousTick2
+
+    if (velocity.Magnitude > 20 and previousVelocity.Magnitude > 20) and velocity.Magnitude == previousVelocity.Magnitude and delta > 20 then
+        previousTick2 = now
+        return true
+    end
+
+    return false
+end
+
+Script.Function.Synced = function()
+    if Target and Script.Enabled then
+        local hrp = Target.Character and Target.Character:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+
+        local velocity = Script.Function.CurrentVelocity(hrp)
+        if Script.Function.AbnormalVelocity(velocity, PreviousVelocity2) then
+            Status = 'UNSYNCED'
+            return
+        end
+        if Script.Function.StaticVelocity(velocity, PreviousVelocity2) then
+            Status = 'UNSYNCED'
+            return
+        end
+        Status = 'SYNCED'
+    end
+end
+
+Script.Function.Visuals = function()
+    if Target and Script.Enabled and Script.FOV.Visible then
+        local AimPart = Script.Function.TargetPartPos()
+        local screenPos, onScreen = Camera:WorldToViewportPoint(AimPart)
+        Tracer.Visible = onScreen
+        Tracer.From = Script.FOV.Position == 'Middle' and MiddlePos or UserInputService:GetMouseLocation()
+        Tracer.To = Vector2.new(screenPos.X, screenPos.Y)
+
+        Tracer2.Visible = onScreen
+        Tracer2.From = Vector2.new(MiddlePos.X, MiddlePos.Y * 2)
+        Tracer2.To = Vector2.new(screenPos.X, screenPos.Y)
+
+        Text.Position = Vector2.new(screenPos.X, screenPos.Y)
+        Text.Visible = onScreen
+        Text.Text = tostring(GayPred) .. ' : ' .. Status
+    else
+        Tracer.Visible = false
+        Tracer2.Visible = false
+        Text.Visible = false
+    end
+end
+
+Script.Function.UpdateFOV = function()
+    FOV.Visible = Script.FOV.Visible
+    FOVOutline.Visible = Script.FOV.Visible
+    FOV.Radius = Script.FOV.Size
+    FOV.Color = Script.FOV.Color
+    FOVOutline.Radius = FOV.Radius + 1
+    FOV.Position = Script.FOV.Position == 'Middle' and MiddlePos or UserInputService:GetMouseLocation()
+    FOVOutline.Position = FOV.Position
+    if Target then
+        FOVOutline.Color = Color3.fromRGB(0, 255, 0)
+    else
+        FOVOutline.Color = Color3.fromRGB(255, 0, 0)
+    end
+end
+
+local LastSelect = 0
+
+Script.Function.FOVLockingShit = function()
+    if Script.Type ~= 'FOV' then return end
+    InvalidTarget = false
+
+    if not Target or not Target.Character then
+        InvalidTarget = true
+    else
+        local TargetHRP = Target.Character:FindFirstChild("HumanoidRootPart")
+        if TargetHRP then
+            local Closest = FOVOutline.Radius
+            local Nigga = Script.FOV.Position == 'Middle' and MiddlePos or UserInputService:GetMouseLocation()
+            local Position, OnScreen = Camera:WorldToScreenPoint(TargetHRP.Position)
+            local Distance = (Vector2.new(Position.X, Position.Y) - Vector2.new(Nigga.X, Nigga.Y)).Magnitude
+
+            if Distance > Closest then
+                InvalidTarget = true
+            end
+        else
+            InvalidTarget = true
+        end
+        if Target.Character.Humanoid.Health <= 1 or KnockedCheck(Target.Character) then
+            InvalidTarget = true
+        end
+    end
+
+    if InvalidTarget and (tick() - LastSelect >= 0.1) then
+        Target = Script.Function.GetClosestToMouse()
+        if Target then
+            LastSelect = tick()
+        end
+    end
+end
+
+local do_sleep = false
+Script.Function.InvisibleDesync = function()
+    if Script['Anti Aim']['Invisible'].Enabled and Flags.HideThatDih then
+        if Script['Anti Aim']['Invisible'].Method == '1' then
+            setfflag("S2PhysicsSenderRate", "2");
+            sethiddenproperty(LocalPlayer.Character.HumanoidRootPart, "NetworkIsSleeping", do_sleep);
+            setfflag("PhysicsSenderMaxBandwidthBps", tostring(math.pi / 3));
+            local n = LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity;
+            local z = LocalPlayer.Character.HumanoidRootPart.Velocity;
+            LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new(math.random(-20000, 20000), math.random(-20000, 20000), math.random(-20000, 20000));
+            LocalPlayer.Character.HumanoidRootPart.Velocity = Vector3.new(math.random(-16000, 16000), math.random(-16000, 16000), math.random(-16000, 16000));
+            RunService.RenderStepped:Wait();
+            LocalPlayer.Character.HumanoidRootPart.Velocity = z;
+            LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity = n;
+            setfflag("S2PhysicsSenderRate", "1");
+            do_sleep = not do_sleep;
+        else
+            local n = LocalPlayer.Character.HumanoidRootPart.Velocity;
+            LocalPlayer.Character.HumanoidRootPart.Velocity = Vector3.new(math.random(-60000, 60000), math.random(-60000, 60000), math.random(-60000, 60000));
+            do_sleep = not do_sleep;
+            setfflag("S2PhysicsSenderRate", do_sleep and "0" or "2");
+            sethiddenproperty(LocalPlayer.Character.HumanoidRootPart, "NetworkIsSleeping", do_sleep);
+            RunService.RenderStepped:Wait();
+            LocalPlayer.Character.HumanoidRootPart.Velocity = n;
+        end
+    end
+end
+
+local last_delta = os.clock()
+Script.Function.ReplicationChoker = function()
+    local current_delta = os.clock()
+    local delta_time = current_delta - last_delta
+    last_delta =  current_delta
+    if Script['Anti Aim']['Replication Choker'].Enabled and Flags.ChokeThatDih then
+        if not LocalPlayer.Character or not LocalPlayer.Character.HumanoidRootPart then return end
+
+        if not fake_pos_state.initialized then
+            fake_pos_state.initialized = true
+            fake_pos_state.stage = 0
+            fake_pos_state.timer = 0
+
+            setfflag("S2PhysicsSenderRate", "1")
+            setfflag("TaskSchedulerTargetFps", "10")
+            setfflag("PhysicsSenderMaxBandwidthBps", "200000000")
+            setfflag("DataSenderMaxJoinBandwidthBps", "200000000")
+        end
+
+        if fake_pos_state.stage == 0 then
+            fake_pos_state.timer += delta_time
+            if fake_pos_state.timer >= 0.5 then
+                setfflag("S2PhysicsSenderRate", "2000")
+                setfflag("TaskSchedulerTargetFps", "120")
+                fake_pos_state.stage = 1
+            end
+        end
+    else
+        if fake_pos_state.initialized then
+            reset_fake_position_state()
+        end
+
+        fake_pos_state.toggle = not fake_pos_state.toggle
+        sethiddenproperty(LocalPlayer.Character.HumanoidRootPart, "NetworkIsSleeping", fake_pos_state.toggle)
+
+    end
+end
+Script.Function.AntiAimViewer = function()
+    local CurrentGun = LocalPlayer['Character']:FindFirstChildOfClass('Tool')
+    GunConnections = GunConnections or {}
+    if not CurrentGun then
+        Script.AntiAimViewer.MouseRemoteFound = false
+    end
+    if not GunConnections["GunActivated"] and Script.Enabled and Script.Silent and Script.AntiAimViewer.MouseRemoteFound then
+        GunConnections["GunActivated"] = Script.Function.Connection(CurrentGun.Activated, function()
+            if Target then
+                if Script.AntiAimView then
+                    local Arguments = Script.AntiAimViewer.MouseRemoteArgs
+
+                    Arguments[Script.AntiAimViewer.MouseRemotePositionIndex] = HitPos.Position
+                    Script.AntiAimViewer.MouseRemote:FireServer(unpack(Arguments))
+                end
+            end
+        end)
+    end
+end
+
+RunService.RenderStepped:Connect(function()
+    Script.Function.Resolve()
+    Script.Function.Spectate()
+    Script.Function.Air()
+    Script.Function.AutoPrediction()
+    Script.Function.UpdateFOV()
+    Script.Function.FOVLockingShit()
+    Script.Function.Visuals()
+    Script.Function.Synced()
+    Script.Function.Intersection_Handler()
+    Script.Function.AntiAimViewer()
+    Script.Function.Camlock()
+end)
+RunService.PostSimulation:Connect(function()
+    Script.Function.UpdateTargetPos()
+end)
+
+if table.find(DaHoodID, game.PlaceId) then
+    local gun = require(ReplicatedStorage.Modules.GunHandler)
+    local OldGetAim; OldGetAim = hookfunction(gun.getAim, function(Arg1)
+        if Script.Silent and Target and Target.Character then
+            local Direction = (Target.Character.Head.Position - Arg1).Unit;
+            local Magnitude = (Target.Character.Head.Position - Arg1).Magnitude;
+            return Direction, Magnitude;
+        end;
+        return OldGetAim(Arg1)
+    end)
+end
+local RizzingIndex; RizzingIndex = hookmetamethod(game, "__index", LPH_NO_VIRTUALIZE(function(self, index)
+    if not checkcaller() and Script.Special.RapidFire and (table.find(DaHoodID, game.PlaceId)) then
+        if index == "Value" then
+            if self.Name == "ShootingCooldown" then
+                return 0
+            end
+        end
+    end
+    return RizzingIndex(self, index)
+end))
+local OriginalCall; OriginalCall = hookmetamethod(game, "__namecall", LPH_NO_VIRTUALIZE(function(Object, ...)
+    if not Script.Special.Wallbang or not Target or not (table.find(DaHoodID, game.PlaceId) or GameInformation.Name:find("Das Hood")) then
+        return OriginalCall(Object, ...)
+    end
+    local Arguments = {...}
+    local Method = tostring(getnamecallmethod())
+    if Method == "Raycast" and Object == workspace then
+        local TargetPart = Target.Character[Script.HitPart]
+        Arguments[3] = RaycastParams.new()
+        Arguments[3].FilterDescendantsInstances = {TargetPart.Parent, TargetPart}
+        Arguments[3].FilterType = Enum.RaycastFilterType.Include
+        Arguments[3].IgnoreWater = true
+        return OriginalCall(Object, unpack(Arguments))
+    end
+    return OriginalCall(Object, ...)
+end))
+local RizzCall
+RizzCall = hookmetamethod(game, "__namecall", LPH_NO_VIRTUALIZE(function(Self, ...)
+    local Args = {...}
+    if getnamecallmethod():lower() == "fireserver" and Self.Name == "MainEvent" and Args[1] == "ShootGun" and Script.Special.Forcehit then
+        if Target and Target.Character and (table.find(DaHoodID, game.PlaceId) or GameInformation.Name:find("Das Hood")) then
+            local Part = Target.Character.Head
+            if Part then
+                Args[4] = Part.CFrame.Position
+                Args[5] = Part
+            end
+        end
+        return RizzCall(Self, unpack(Args))
+    end
+    return RizzCall(Self, ...)
+end))
+
+local OldNamecall = nil; OldNamecall = hookmetamethod(game,"__namecall", LPH_NO_VIRTUALIZE(function(Self,...)
+    local args, method = {...}, tostring(getnamecallmethod())
+    if not checkcaller() and method == "FireServer" then
+        for i,arg in pairs(args) do
+            if typeof(arg) == "Vector3" then
+                if Target and Target.Character and Script.Enabled and not (GameInformation.Name:find("Das Hood") or table.find(DaHoodID, game.PlaceId) or game.PlaceId == HoodCustomID) and Script.Silent then
+                    Script.AntiAimViewer.MouseRemote = Self
+                    Script.AntiAimViewer.MouseRemoteFound = true
+                    Script.AntiAimViewer.MouseRemoteArgs = args
+                    Script.AntiAimViewer.MouseRemotePositionIndex = i
+                    if not Script.AntiAimView then
+                        args[i] = HitPos.Position
+                    end
+                end
+                return OldNamecall(Self,unpack(args))
+            elseif type(arg) == "table" then
+                for index,element in ipairs(arg) do
+                    if typeof(element) == "Vector3" then
+                        if Target and Target.Character and Script.Enabled and Script.Silent and not (GameInformation.Name:find("Das Hood") or table.find(DaHoodID, game.PlaceId) or game.PlaceId == HoodCustomID) then
+                            Script.AntiAimViewer.MouseRemote = Self
+                            Script.AntiAimViewer.MouseRemoteFound = true
+                            Script.AntiAimViewer.MouseRemoteArgs = args
+                            Script.AntiAimViewer.MouseRemotePositionIndex = index
+                            if not Script.AntiAimView then
+                                args[index] = HitPos.Position
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        return OldNamecall(Self,unpack(args))
+    end
+    return OldNamecall(Self,...)
+end))
+
+----
+
+local Airflow = loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/4lpaca-pin/Airflow/refs/heads/main/src/source.luau"))();
+
+local Window = Airflow:Init({
+	Name = "Celestial",
+	Keybind = "LeftControl",
+	Logo = "http://www.roblox.com/asset/?id=118752982916680",
+	Scale = UDim2.new(0.1, 515, 0.1, 395),
+	Highlight = Color3.fromRGB(41, 38, 253)
+});
+
+local Example = Window:DrawTab({
+	Name = "Combat",
+	Icon = "target"
+})
+
+local AntiShit = Window:DrawTab({
+	Name = "Anti Aim",
+	Icon = "equal-not"
+})
+
+local DisableTest = Window:DrawTab({
+	Name = "Visuals",
+	Icon = "eye"
+})
+
+local DisableTest = Window:DrawTab({
+	Name = "Miscs",
+	Icon = "box"
+})
+
+---- Comat Sector
+
+local MainSection = Example:AddSection({
+	Name = "Main",
+	Position = "left"
+})
+
+MainSection:AddToggle({
+	Name = "Enabled",
+	Default = false,
+	Callback = function(c)
+		Script.Enabled = c
+	end,
+})
+
+MainSection:AddToggle({
+	Name = "Silent",
+	Default = false,
+	Callback = function(c)
+		Script.Silent = c
+	end,
+})
+
+MainSection:AddToggle({
+	Name = "Camlock",
+	Default = false,
+	Callback = function(c)
+		Script.Camlock = c
+	end,
+})
+
+MainSection:AddToggle({
+	Name = "Anti Aimview",
+	Default = false,
+	Callback = function(c)
+		Script.AntiAimView = c
+	end,
+})
+
+MainSection:AddDropdown({
+	Name = "Hit Type",
+	Values = {"Static", "Point Precision", "Closest Part"},
+	Multi = false,
+	Default = 'Static',
+	Callback = function(c)
+		Script.HitType = c
+	end,
+})
+
+MainSection:AddDropdown({
+	Name = "Hit Part",
+	Values = {"Head", "UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"},
+	Multi = false,
+	Default = 'HumanoidRootPart',
+	Callback = function(c)
+		Script.HitPart = c
+	end,
+})
+
+MainSection:AddDropdown({
+	Name = "Type",
+	Values = {"FOV", "Toggle"},
+	Multi = false,
+	Default = "Toggle",
+	Callback = function(c)
+		Script.Type = c
+	end,
+})
+
+MainSection:AddButton({
+	Name = "Tool",
+	Callback = function()
+		if gay then
+			return
+		end
+		gay = true
+		local Lock_Tool = Instance.new("Tool")
+		Lock_Tool.RequiresHandle = false
+		Lock_Tool.Name = "Celestial"
+		Lock_Tool.Parent = LocalPlayer.Backpack
+
+		LocalPlayer.CharacterRemoving:Connect(function()
+			Lock_Tool.Parent = LocalPlayer.Backpack
+		end)
+
+		Lock_Tool.Activated:Connect(function()
+			if ( Script.Enabled and Script.Type == 'Toggle' ) then
+				if ( not Target ) then
+					Target = Script.Function.GetClosestToMouse()
+					if ( Target ) then
+						Notify:SetCore("SendNotification",{
+							Title = "Celestial",
+							Text = Target["Character"]["Humanoid"].DisplayName, 
+						})
+					end
+				else
+					Target = nil
+					Notify:SetCore("SendNotification",{
+						Title = "Celestial",
+						Text = 'Unlocked', 
+					})
+				end
+			end
+		end)
+	end,
+})
+
+----
+
+local PredSection = Example:AddSection({
+	Name = "Prediction",
+	Position = "left"
+})
+
+PredSection:AddTextbox({
+	Name = "Value", 
+	Numeric = false,
+	Placeholder = "Placeholder",
+	Default = "0",
+	Finished = true,
+	Callback = function(c)
+		Script.Prediction = tonumber(c)
+	end,
+})
+PredSection:AddToggle({
+	Name = "Intersection",
+	Default = false,
+	Callback = function(c)
+		Script.Intersection = c
+	end,
+})
+PredSection:AddToggle({
+	Name = "Automatic",
+	Default = false,
+	Callback = function(c)
+		Script.AutoPred.Enabled = c
+	end,
+}):AutomaticVisible({
+	Target = true,
+	Elements = {
+		PredSection:AddTextbox({
+			Name = "Base", 
+			Numeric = false,
+			Placeholder = "Placeholder",
+			Default = "0.12",
+			Finished = true,
+			Callback = function(c)
+				Script.AutoPred.Base = tonumber(c)
+			end,
+		}),
+		PredSection:AddTextbox({
+			Name = "Multiplier", 
+			Numeric = false,
+			Placeholder = "Placeholder",
+			Default = "0.0625",
+			Finished = true,
+			Callback = function(c)
+				Script.AutoPred.Multiplier = tonumber(c)
+			end,
+		}),
+	}
+})
+
+----
+
+local FovSection = Example:AddSection({
+	Name = "FOV",
+	Position = "right"
+})
+
+FovSection:AddToggle({
+	Name = "Visible",
+	Default = false,
+	Callback = function(c)
+		Script.FOV.Visible = c
+	end,
+})
+FovSection:AddTextbox({
+	Name = "Size", 
+	Numeric = false,
+	Placeholder = "Placeholder",
+	Default = "140",
+	Finished = true,
+	Callback = function(c)
+		Script.FOV.Size = tonumber(c)
+	end,
+})
+FovSection:AddColorPicker({
+	Name = "Color",
+	Default = Color3.fromRGB(0, 0, 0),
+	Callback = function(c)
+		Script.FOV.Color = c
+	end,
+})
+FovSection:AddDropdown({
+	Name = "Position",
+	Values = {"Middle", "Mouse"},
+	Multi = false,
+	Default = "Middle",
+	Callback = function(c)
+		Script.FOV.Position = c
+	end,
+})
+
+----
+
+local AirStuffSection = Example:AddSection({
+	Name = "Air",
+	Position = "right"
+})
+
+AirStuffSection:AddToggle({
+	Name = "Offset",
+	Default = false,
+	Callback = function(c)
+		Script.Air.Offset.Enabled = c
+	end,
+}):AutomaticVisible({
+	Target = true,
+	Elements = {
+		AirStuffSection:AddTextbox({
+			Name = "Value", 
+			Numeric = false,
+			Placeholder = "Placeholder",
+			Default = "0",
+			Finished = true,
+			Callback = function(c)
+				Script.Air.Offset.Value = tonumber(c)
+			end,
+		}),
+	}
+})
+
+AirStuffSection:AddToggle({
+	Name = "Hit Part",
+	Default = false,
+	Callback = function(c)
+		Script.Air.HitPart.Enabled = c
+	end,
+}):AutomaticVisible({
+	Target = true,
+	Elements = {
+		AirStuffSection:AddDropdown({
+			Name = "Value",
+			Values = {"Head", "UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"},
+			Multi = false,
+			Default = 'LowerTorso',
+			Callback = function(c)
+				Script.Air.HitPart.Value = c
+			end,
+		}),
+	}
+})
+
+----
+
+local ChecksAndYk = Example:AddSection({
+	Name = "Checks",
+	Position = "right"
+})
+
+ChecksAndYk:AddToggle({
+	Name = "Wall",
+	Default = false,
+	Callback = function(c)
+		Script.Checks.Wall = c
+	end,
+})
+ChecksAndYk:AddToggle({
+	Name = "Knocked",
+	Default = false,
+	Callback = function(c)
+		Script.Checks.KO = c
+	end,
+})
+ChecksAndYk:AddToggle({
+	Name = "Health",
+	Default = false,
+	Callback = function(c)
+		Script.Checks.Health.Enabled = c
+	end,
+}):AutomaticVisible({
+	Target = true,
+	Elements = {
+		ChecksAndYk:AddTextbox({
+			Name = "Minimum", 
+			Numeric = false,
+			Placeholder = "Placeholder",
+			Default = "10",
+			Finished = true,
+			Callback = function(c)
+				Script.Checks.Health.Minimum = tonumber(c)
+			end,
+		}),
+	}
+})
+
+----
+
+local ExtraShitYk = Example:AddSection({
+	Name = "Extra",
+	Position = "left"
+})
+
+ExtraShitYk:AddToggle({
+	Name = "Face Target",
+	Default = false,
+	Callback = function(c)
+		Script.LookAt = c
+	end,
+})
+ExtraShitYk:AddToggle({
+	Name = "Spectate Target",
+	Default = false,
+	Callback = function(c)
+		Script.Spectate = c
+	end,
+})
+
+----
+
+local BulletTPYkYk = Example:AddSection({
+	Name = "Bullet Teleport",
+	Position = "right"
+})
+
+BulletTPYkYk:AddToggle({
+	Name = "Enabled",
+	Default = false,
+	Callback = function(c)
+		Script.Special.BulletTP = c
+	end,
+})
+
+----
+
+local RESOLVERRRRR = Example:AddSection({
+	Name = "Resolver",
+	Position = "right"
+})
+
+RESOLVERRRRR:AddToggle({
+	Name = "Enabled",
+	Default = false,
+	Callback = function(c)
+		Script.Resolver = c
+	end,
+})
+
+----
+
+local SMOOTHNESSSHSITITITTIT = Example:AddSection({
+	Name = "Smoothness",
+	Position = "right"
+})
+
+SMOOTHNESSSHSITITITTIT:AddToggle({
+	Name = "Enabled",
+	Default = false,
+	Callback = function(c)
+		Script.Smoothness.Enabled = c
+	end,
+})
+SMOOTHNESSSHSITITITTIT:AddTextbox({
+	Name = "X", 
+	Numeric = false,
+	Placeholder = "Placeholder",
+	Default = "1",
+	Finished = true,
+	Callback = function(c)
+		Script.Smoothness.X = tonumber(c)
+	end,
+})
+SMOOTHNESSSHSITITITTIT:AddTextbox({
+	Name = "Y", 
+	Numeric = false,
+	Placeholder = "Placeholder",
+	Default = "1",
+	Finished = true,
+	Callback = function(c)
+		Script.Smoothness.Y = tonumber(c)
+	end,
+})
+SMOOTHNESSSHSITITITTIT:AddDropdown({
+	Name = "Easing Direction",
+	Values = {"In", "Out", "InOut"},
+	Multi = false,
+	Default = 'Out',
+	Callback = function(c)
+		Script.Smoothness.EasingDirection = c
+	end,
+})
+SMOOTHNESSSHSITITITTIT:AddDropdown({
+	Name = "Easing Style",
+	Values = {"Linear", "Sine", "Bounce", "Elastic", "Back", "Quad", "Quart", "Quint", "Exponential", "Circular", "Cubic"},
+	Multi = false,
+	Default = 'Sine',
+	Callback = function(c)
+		Script.Smoothness.EasingDirection = c
+	end,
+})
+
+if table.find(DaHoodID, game.PlaceId) or GameInformation.Name:find("Das Hood") then
+	local GAYAYAYAYAYG = Example:AddSection({
+		Name = "Force Hit",
+		Position = "right"
+	})
+
+	GAYAYAYAYAYG:AddToggle({
+		Name = "Enabled",
+		Default = false,
+		Callback = function(c)
+			Script.Special.Forcehit = c
+		end,
+	})
+	local GAYAYAYAYAYG2 = Example:AddSection({
+		Name = "Wall Bang",
+		Position = "right"
+	})
+
+	GAYAYAYAYAYG2:AddToggle({
+		Name = "Enabled",
+		Default = false,
+		Callback = function(c)
+			Script.Special.Wallbang = c
+		end,
+	})
+	local GAYAYAYAYAYG3 = Example:AddSection({
+		Name = "Rapid Fire",
+		Position = "right"
+	})
+
+	GAYAYAYAYAYG3:AddToggle({
+		Name = "Enabled",
+		Default = false,
+		Callback = function(c)
+			Script.Special.RapidFire = c
+		end,
+	})
+end
+
+
+
+
+
+
+
+
+
+
+---- Anti Aim Sector ----
+
+local RepChokerYk = AntiShit:AddSection({
+	Name = "Replication Choker",
+	Position = "left"
+})
+
+RepChokerYk:AddToggle({
+	Name = "Enabled",
+	Default = false,
+	Callback = function(c)
+		Script['Anti Aim']['Replication Choker'].Enabled = c
+	end,
+})
+
+RepChokerYk:AddButton({
+	Name = "Load Toggle-Button",
+	Callback = function()
+
+	end,
+})
+
+----
+
+local InvisDesync = AntiShit:AddSection({
+	Name = "Invisible Desync",
+	Position = "right"
+})
+
+InvisDesync:AddToggle({
+	Name = "Enabled",
+	Default = false,
+	Callback = function(c)
+		Script['Anti Aim']['Invisible'].Enabled = c
+	end,
+})
+
+InvisDesync:AddButton({
+	Name = "Load Toggle-Button",
+	Callback = function()
+
+	end,
+})
+
+
+
+
+
+--[[DisableTest:Disable(true,":> im lazy")
+
+
+
+cfg:AddToggle({
+	Name = "Resizable",
+	Default = false,
+	Callback = function(c)
+		Window:SetResizable(c)
+	end,
+})
+
+cfg:AddKeybind({
+	Name = "Keybind",
+	Default = "LeftControl",
+	Callback = function(n)
+		Window:SetKeybind(n)
+	end,
+})
+
+
+local sec = Example:AddSection({
+	Name = "Section",
+	Position = "left",
+});
+
+local Features = Example:AddSection({
+	Name = "Features",
+	Position = "right",
+});
+
+sec:AddLabel("Global");
+
+sec:AddToggle({
+	Name = "Toggle",
+	Callback = print
+})
+
+sec:AddButton({
+	Name = "Button",
+	Callback = function()
+		Airflow:Notify({
+			Title = "Notification",
+			Content = "Hello World!",
+			Duration = math.random(5,10)
+		})
+	end,
+})
+
+sec:AddKeybind({
+	Name = "Keybind",
+	Callback = print
+})
+
+sec:AddSlider({
+	Name = "Slider",
+	Callback = print
+})
+
+sec:AddDropdown({
+	Name = "Dropdown",
+	Values = {"Item","Item 2","Item 3","Item 4"},
+	Multi = false,
+	Default = nil,
+	Callback = print
+})
+
+sec:AddDropdown({
+	Name = "Multi",
+	Values = {
+		"Item",
+		"Item 2",
+		"Item 3",
+		"Item 4"
+	},
+	Multi = true,
+	Default = {
+		"Item"
+	},
+	Callback = print
+})
+
+sec:AddTextbox({
+	Name = "TextBox", 
+	Numeric = false,
+	Placeholder = "Placeholder",
+	Default = "",
+	Finished = true,
+	Callback = print,
+})
+
+sec:AddColorPicker({
+	Name = "ColorPicker 1",
+	Default = Color3.fromRGB(0, 255, 217),
+	Callback = print,
+})
+
+
+sec:AddColorPicker({
+	Name = "ColorPicker 2",
+	Default = Color3.fromRGB(255, 200, 0),
+	Callback = print,
+})
+
+
+sec:AddParagraph({
+	Name = "Paragraph",
+	Content = "Content"
+})
+
+Features:AddToggle({
+	Name = "Enabled",
+	Callback = print,
+}):AutomaticVisible({
+	Target = true,
+	Elements = {
+		Features:AddToggle({
+			Name = "Fly"
+		}),
+		Features:AddToggle({
+			Name = "Noclip"
+		}),
+		Features:AddToggle({
+			Name = "Double Tap"
+		}),
+		Features:AddToggle({
+			Name = "Wallbang"
+		})
+	}
+})
+
+Features:AddToggle({
+	Name = "Toggle"
+})
+
+local f2 = Example:AddSection({
+	Name = "Feature II",
+	Position = "Right"
+})
+
+f2:AddToggle({
+	Name = "Enabled",
+	Callback = print,
+}):AutomaticVisible({
+	Target = true,
+	Elements = {
+		f2:AddToggle({
+			Name = "Fly"
+		}),
+		f2:AddToggle({
+			Name = "Noclip"
+		}),
+		f2:AddToggle({
+			Name = "Double Tap"
+		}),
+		f2:AddToggle({
+			Name = "Wallbang"
+		})
+	}
+})
+
+f2:AddToggle({
+	Name = "Toggle"
+})
+
+Example.Right:AddParagraph({
+	Name = "Paragraph",
+	Content = "Content"
+})]]
